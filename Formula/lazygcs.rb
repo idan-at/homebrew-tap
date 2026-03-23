@@ -5,46 +5,40 @@
 class Lazygcs < Formula
   desc "A fast, keyboard-driven Terminal User Interface (TUI) for exploring and managing Google Cloud Storage (GCS)."
   homepage "https://github.com/idan-at/lazygcs"
-  version "0.7.1"
+  version "0.8.0"
 
   on_macos do
-    on_intel do
-      url "https://github.com/idan-at/lazygcs/releases/download/v0.7.1/lazygcs_Darwin_x86_64.tar.gz"
-      sha256 "557d27484454c1dbcea212c7c9333dd0b69f1eda2391141de7837da2ae818553"
+    if Hardware::CPU.intel?
+      url "https://github.com/idan-at/lazygcs/releases/download/v0.8.0/lazygcs_Darwin_x86_64.tar.gz"
+      sha256 "218771e23fcc358cf81c5449ac099d07b58b5a92631ebd3367a0191e572f170f"
 
-      def install
+      define_method(:install) do
         bin.install "lazygcs"
       end
     end
-    on_arm do
-      url "https://github.com/idan-at/lazygcs/releases/download/v0.7.1/lazygcs_Darwin_arm64.tar.gz"
-      sha256 "cccdc1a0b5e412eb6167ab1ff246a5e56d28b481d236a0c3190f8eddd069bf6c"
+    if Hardware::CPU.arm?
+      url "https://github.com/idan-at/lazygcs/releases/download/v0.8.0/lazygcs_Darwin_arm64.tar.gz"
+      sha256 "e8708b17036f05c13a95d3f0bd48f3d831fe197c1e3e5757688189d2562e27d5"
 
-      def install
+      define_method(:install) do
         bin.install "lazygcs"
       end
     end
   end
 
   on_linux do
-    on_intel do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/idan-at/lazygcs/releases/download/v0.7.1/lazygcs_Linux_x86_64.tar.gz"
-        sha256 "c7d6bf8f59ed79ac17eb9873cdc4e380d78d9d592cec98e2daa86eb34e5fe319"
-
-        def install
-          bin.install "lazygcs"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/idan-at/lazygcs/releases/download/v0.8.0/lazygcs_Linux_x86_64.tar.gz"
+      sha256 "be6402115daebcc2bb0142e32d0aaf1f0e920a0a7b970960cd4660e5cf2f2955"
+      define_method(:install) do
+        bin.install "lazygcs"
       end
     end
-    on_arm do
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/idan-at/lazygcs/releases/download/v0.7.1/lazygcs_Linux_arm64.tar.gz"
-        sha256 "01d484870115aa34ce2835ec9934fc4a5f5c007e5dda7c382237a941d54e3988"
-
-        def install
-          bin.install "lazygcs"
-        end
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/idan-at/lazygcs/releases/download/v0.8.0/lazygcs_Linux_arm64.tar.gz"
+      sha256 "17dfa8f767792c43cb7c1c255e94be003d96afb9df03d187e21d5ca7f560eccb"
+      define_method(:install) do
+        bin.install "lazygcs"
       end
     end
   end
